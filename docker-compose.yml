@@ -1,0 +1,14 @@
+services:
+  db:
+    image: mariadb:latest
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: "12345"
+      MARIADB_USER: "userDev1"
+      MARIADB_PASSWORD: "Pruebas1"
+      TZ: "America/Mexico_City"
+    command: --default-time-zone=America/Mexico_City
+    volumes:
+      - ./script.sql:/docker-entrypoint-initdb.d/script.sql
+    ports:
+      - 3306:3306

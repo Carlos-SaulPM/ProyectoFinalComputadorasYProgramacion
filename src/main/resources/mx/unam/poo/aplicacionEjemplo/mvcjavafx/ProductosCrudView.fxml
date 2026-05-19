@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="mx.unam.poo.aplicacionEjemplo.mvcjavafx.controller.ProductosController"
+            style="-fx-background-color: -fx-bg;">
+
+    <VBox spacing="16" AnchorPane.topAnchor="0" AnchorPane.bottomAnchor="0" AnchorPane.leftAnchor="0"
+          AnchorPane.rightAnchor="0">
+        <padding>
+            <Insets top="24" right="24" bottom="24" left="24"/>
+        </padding>
+
+        <HBox alignment="CENTER_LEFT" spacing="16">
+            <Label text="Productos" style="-fx-font-size: 24px; -fx-font-weight: 900; -fx-text-fill: -fx-indigo-600;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <TextField fx:id="txtBuscarProducto" promptText="Buscar por nombre o código..." prefWidth="280"
+                       styleClass="search-field"/>
+            <Button fx:id="btnNuevoProducto" text="+ Nuevo Producto" styleClass="btn-success"
+                    onAction="#onNuevoProducto"/>
+            <Button fx:id="btnEditarProducto" text="Editar" styleClass="btn-edit" onAction="#onEditar" disable="true"/>
+            <Button fx:id="btnEliminarProducto" text="Eliminar" styleClass="btn-danger" onAction="#onEliminar"
+                    disable="true"/>
+        </HBox>
+
+        <TableView fx:id="tablaProductos" styleClass="modern-table" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colCodigo" text="Código" prefWidth="90" sortable="true" resizable="false"/>
+                <TableColumn fx:id="colDescripcion" text="Descripción" prefWidth="280" sortable="true"
+                             resizable="true"/>
+                <TableColumn fx:id="colPrecioVenta" text="Precio Venta" prefWidth="130" sortable="true"
+                             resizable="false"/>
+                <TableColumn fx:id="colPrecioCompra" text="Precio Compra" prefWidth="130" sortable="true"
+                             resizable="false"/>
+                <TableColumn fx:id="colStock" text="Stock" prefWidth="110" sortable="true" resizable="false"/>
+            </columns>
+            <placeholder>
+                <Label text="No hay productos registrados" styleClass="table-placeholder"/>
+            </placeholder>
+        </TableView>
+
+        <HBox alignment="CENTER" spacing="12" styleClass="pagination-bar">
+            <Button fx:id="btnPaginaAnterior" text="← Anterior" styleClass="pagination-btn"
+                    onAction="#onPaginaAnterior"/>
+            <Label fx:id="lblPaginaInfo" text="Página 1 de 1" styleClass="pagination-info"/>
+            <Button fx:id="btnPaginaSiguiente" text="Siguiente →" styleClass="pagination-btn"
+                    onAction="#onPaginaSiguiente"/>
+        </HBox>
+    </VBox>
+
+    <VBox fx:id="panelFormulario" alignment="TOP_LEFT" styleClass="crud-form" prefWidth="380" AnchorPane.rightAnchor="0"
+          AnchorPane.topAnchor="0" AnchorPane.bottomAnchor="0">
+        <HBox spacing="12" styleClass="crud-form-header" alignment="CENTER_LEFT">
+            <Label fx:id="lblTituloFormulario" text="Nuevo Producto"
+                   style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button fx:id="btnCerrarFormulario" text="✕" styleClass="btn-close-form" onAction="#onCerrarFormulario"/>
+        </HBox>
+
+        <VBox VBox.vgrow="ALWAYS" style="-fx-background-color: -fx-bg;">
+            <ScrollPane fitToWidth="true" vbarPolicy="AS_NEEDED" style="-fx-background-color: transparent;"
+                        VBox.vgrow="ALWAYS">
+                <VBox spacing="12" style="-fx-padding: 20;">
+                    <Label text="Descripción" style="-fx-font-weight: bold; -fx-text-fill: -fx-slate-600;"/>
+                    <TextField fx:id="txtDescripcion" promptText="Nombre del producto"/>
+
+                    <Label text="Precio Venta" style="-fx-font-weight: bold; -fx-text-fill: -fx-slate-600;"/>
+                    <TextField fx:id="txtPrecioVenta" promptText="0.00"/>
+
+                    <Label text="Precio Compra" style="-fx-font-weight: bold; -fx-text-fill: -fx-slate-600;"/>
+                    <TextField fx:id="txtPrecioCompra" promptText="0.00"/>
+
+                    <Label text="Stock" style="-fx-font-weight: bold; -fx-text-fill: -fx-slate-600;"/>
+                    <TextField fx:id="txtStock" promptText="0"/>
+
+                    <Label text="URL Imagen" style="-fx-font-weight: bold; -fx-text-fill: -fx-slate-600;"/>
+                    <TextField fx:id="txtUrlImagen" promptText="https://..."/>
+                </VBox>
+            </ScrollPane>
+        </VBox>
+
+        <VBox style="-fx-background-color: -fx-surface; -fx-border-color: -fx-border; -fx-border-width: 1 0 0 0;">
+            <HBox style="-fx-padding: 16 24 24 24;" alignment="CENTER_LEFT" spacing="12">
+                <Button fx:id="btnCancelarFormulario" text="Cancelar" prefWidth="120" styleClass="btn-danger"
+                        onAction="#onCerrarFormulario"/>
+                <Button fx:id="btnGuardar" text="Guardar" HBox.hgrow="ALWAYS" maxWidth="Infinity"
+                        styleClass="btn-success" onAction="#onGuardar"/>
+            </HBox>
+        </VBox>
+    </VBox>
+
+</AnchorPane>

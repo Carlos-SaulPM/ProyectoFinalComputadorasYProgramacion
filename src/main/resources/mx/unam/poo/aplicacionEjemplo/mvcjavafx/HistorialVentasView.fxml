@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="mx.unam.poo.aplicacionEjemplo.mvcjavafx.controller.HistorialVentasController"
+      style="-fx-background-color: -fx-bg;" spacing="16">
+    <padding>
+        <Insets top="24" right="24" bottom="24" left="24"/>
+    </padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="16">
+        <Label text="Historial de Ventas"
+               style="-fx-font-size: 24px; -fx-font-weight: 900; -fx-text-fill: -fx-indigo-600;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <TextField fx:id="txtBuscar" promptText="Buscar por código o estado..." prefWidth="280"
+                   styleClass="search-field" onAction="#onBuscarClick"/>
+    </HBox>
+
+    <SplitPane orientation="VERTICAL" VBox.vgrow="ALWAYS">
+        <VBox spacing="8">
+            <Label text="Ventas Registradas"
+                   style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: -fx-slate-600;"/>
+            <TableView fx:id="tblVentas" styleClass="modern-table" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colVentaCodigo" text="Código" prefWidth="90" sortable="true" resizable="false"/>
+                    <TableColumn fx:id="colVentaTotal" text="Total" prefWidth="130" sortable="true" resizable="false"/>
+                    <TableColumn fx:id="colVentaFecha" text="Fecha" prefWidth="190" sortable="true" resizable="true"/>
+                    <TableColumn fx:id="colVentaEstado" text="Estado" prefWidth="130" sortable="true"
+                                 resizable="false"/>
+                </columns>
+                <placeholder>
+                    <Label text="No hay ventas registradas" styleClass="table-placeholder"/>
+                </placeholder>
+            </TableView>
+        </VBox>
+
+        <VBox spacing="8">
+            <Label text="Detalle de la Venta"
+                   style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: -fx-slate-600;"/>
+            <TableView fx:id="tblDetalle" styleClass="modern-table" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colDetalleProducto" text="Producto" prefWidth="300" sortable="true"
+                                 resizable="true"/>
+                    <TableColumn fx:id="colDetalleCantidad" text="Cantidad" prefWidth="110" sortable="true"
+                                 resizable="false"/>
+                    <TableColumn fx:id="colDetallePrecio" text="Precio Unitario" prefWidth="130" sortable="true"
+                                 resizable="false"/>
+                    <TableColumn fx:id="colDetalleSubtotal" text="Subtotal" prefWidth="130" sortable="true"
+                                 resizable="false"/>
+                </columns>
+                <placeholder>
+                    <Label text="Selecciona una venta para ver el detalle" styleClass="table-placeholder"/>
+                </placeholder>
+            </TableView>
+        </VBox>
+    </SplitPane>
+
+    <HBox styleClass="pagination-bar" alignment="CENTER" spacing="12">
+        <Button fx:id="btnPaginaAnterior" text="← Anterior" styleClass="pagination-btn" onAction="#onPaginaAnterior"/>
+        <Label fx:id="lblPaginaInfo" text="Página 1 de 1" styleClass="pagination-info"/>
+        <Button fx:id="btnPaginaSiguiente" text="Siguiente →" styleClass="pagination-btn"
+                onAction="#onPaginaSiguiente"/>
+    </HBox>
+
+</VBox>

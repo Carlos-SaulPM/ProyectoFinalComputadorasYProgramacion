@@ -1,0 +1,729 @@
+.root {
+    /* Neutros cálidos */
+    -fx-stone-50: #fafaf9;
+    -fx-stone-100: #f5f5f4;
+    -fx-stone-200: #e7e5e4;
+    -fx-stone-300: #d6d3d1;
+    -fx-stone-400: #a8a29e;
+    -fx-stone-500: #78716c;
+    -fx-stone-600: #57534e;
+    -fx-stone-700: #44403c;
+    -fx-stone-800: #292524;
+    -fx-stone-900: #1c1917;
+
+    /* Acento único — verde salvia oscuro */
+    -fx-sage-500: #4a7c59;
+    -fx-sage-600: #3a6347;
+    -fx-sage-100: #e8f0eb;
+    -fx-sage-200: #ccddd2;
+
+    /* Alerta / peligro */
+    -fx-red-500: #dc2626;
+    -fx-red-100: #fee2e2;
+
+    /* Amber para pendiente */
+    -fx-amber-500: #d97706;
+    -fx-amber-100: #fef3c7;
+
+    /* Admin — superficie oscura */
+    -fx-admin-bg: #1c1917;
+    -fx-admin-surface: #292524;
+    -fx-admin-border: #3d3936;
+    -fx-admin-text: #e7e5e4;
+    -fx-admin-muted: #78716c;
+
+    /* Store — superficie clara */
+    -fx-store-bg: -fx-stone-50;
+    -fx-store-surface: #ffffff;
+    -fx-store-border: -fx-stone-200;
+    -fx-store-text: -fx-stone-800;
+    -fx-store-muted: -fx-stone-400;
+
+    -fx-font-family: "DM Sans", "Segoe UI Variable", "SF Pro Display", sans-serif;
+
+
+    -fx-rose-500: #dc2626;
+    -fx-indigo-600: #4a7c59;
+    -fx-slate-600: #78716c;
+    -fx-slate-500: #64748b;
+    -fx-emerald-600: #3a6347;
+    -fx-text-secondary: -fx-stone-500;
+    -fx-bg: -fx-stone-50;
+    -fx-surface: #ffffff;
+    -fx-border: -fx-stone-200;
+    -fx-slate-200: #cbd5e1;
+    -fx-slate-600: -fx-stone-500;
+}
+
+.scroll-pane > .viewport {
+    -fx-background-color: transparent;
+}
+
+.scroll-pane {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+
+/* ── Header ── */
+.header-bar {
+    -fx-background-color: #ffffff;
+    -fx-border-color: -fx-stone-200;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 0 32;
+}
+
+.title-label {
+    -fx-font-size: 20px;
+    -fx-font-weight: 700;
+    -fx-text-fill: -fx-stone-800;
+    -fx-letter-spacing: -0.5;
+}
+
+
+.content-area {
+    -fx-background-color: -fx-stone-50;
+}
+
+
+.info-default {
+    -fx-font-size: 11px;
+    -fx-font-weight: 600;
+    -fx-text-fill: -fx-stone-500;
+    -fx-background-color: -fx-stone-100;
+    -fx-background-radius: 4;
+    -fx-padding: 3 10;
+}
+
+.info-active {
+    -fx-font-size: 11px;
+    -fx-font-weight: 600;
+    -fx-text-fill: -fx-sage-600;
+    -fx-background-color: -fx-sage-100;
+    -fx-background-radius: 4;
+    -fx-padding: 3 10;
+}
+
+.info-cancelled {
+    -fx-font-size: 11px;
+    -fx-font-weight: 600;
+    -fx-text-fill: -fx-red-500;
+    -fx-background-color: -fx-red-100;
+    -fx-background-radius: 4;
+    -fx-padding: 3 10;
+}
+
+.cart-badge {
+    -fx-font-size: 10px;
+    -fx-font-weight: 700;
+    -fx-text-fill: white;
+    -fx-background-color: -fx-stone-800;
+    -fx-background-radius: 20;
+    -fx-padding: 2 6;
+}
+
+/* ── Busqueda ── */
+.search-field {
+    -fx-background-color: #ffffff;
+    -fx-border-color: -fx-stone-200;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-border-width: 1;
+    -fx-font-size: 14px;
+    -fx-padding: 10 16;
+    -fx-text-fill: -fx-stone-800;
+    -fx-prompt-text-fill: -fx-stone-400;
+}
+
+.search-field:focused {
+    -fx-border-color: -fx-stone-800;
+    -fx-border-width: 1.5;
+    -fx-padding: 9.5 15.5;
+}
+
+
+.product-card {
+    -fx-background-color: #ffffff;
+    -fx-border-color: -fx-stone-200;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-border-width: 1;
+    -fx-padding: 18;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.04), 6, 0, 0, 2);
+}
+
+.product-card:hover {
+    -fx-border-color: -fx-stone-400;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.10), 14, 0, 0, 4);
+}
+
+.product-image-container {
+    -fx-background-color: -fx-stone-100;
+    -fx-background-radius: 8;
+    -fx-alignment: center;
+}
+
+.product-description {
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-text-fill: -fx-stone-700;
+    -fx-wrap-text: true;
+    -fx-alignment: center-left;
+}
+
+.product-price {
+    -fx-font-size: 26px;
+    -fx-font-weight: 300;
+    -fx-text-fill: -fx-stone-900;
+    -fx-font-family: "DM Mono", "Fira Mono", "Consolas", monospace;
+}
+
+.btn-add {
+    -fx-background-color: -fx-stone-100;
+    -fx-text-fill: -fx-stone-600;
+    -fx-font-weight: 600;
+    -fx-background-radius: 8;
+    -fx-font-size: 13px;
+    -fx-pref-height: 40;
+    -fx-max-width: infinity;
+    -fx-cursor: hand;
+    -fx-border-color: transparent;
+}
+
+.btn-add:hover {
+    -fx-background-color: -fx-stone-800;
+    -fx-text-fill: white;
+}
+
+.btn-add.added {
+    -fx-background-color: -fx-sage-500;
+    -fx-text-fill: white;
+}
+
+.cart-panel {
+    -fx-background-color: #ffffff;
+    -fx-border-color: -fx-stone-200;
+    -fx-border-width: 0 0 0 1;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.06), 20, 0, -4, 0);
+}
+
+.cart-header {
+    -fx-background-color: -fx-stone-900;
+    -fx-padding: 22 24;
+}
+
+.btn-close-cart {
+    -fx-background-color: rgba(255, 255, 255, 0.12);
+    -fx-text-fill: white;
+    -fx-background-radius: 6;
+    -fx-font-weight: 600;
+    -fx-font-size: 13px;
+    -fx-pref-width: 30;
+    -fx-pref-height: 30;
+    -fx-cursor: hand;
+}
+
+.btn-close-cart:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.22);
+}
+
+.cart-item {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 10;
+    -fx-border-color: -fx-stone-200;
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-padding: 12;
+}
+
+.cart-quantity-badge {
+    -fx-background-color: -fx-stone-100;
+    -fx-background-radius: 6;
+    -fx-pref-width: 38;
+    -fx-alignment: center;
+    -fx-padding: 6;
+}
+
+.cart-quantity-badge .label {
+    -fx-text-fill: -fx-stone-800;
+    -fx-font-weight: 700;
+    -fx-font-size: 13px;
+}
+
+.cart-item-description {
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-text-fill: -fx-stone-700;
+}
+
+.cart-item-subtotal {
+    -fx-font-size: 14px;
+    -fx-font-weight: 700;
+    -fx-text-fill: -fx-stone-900;
+    -fx-font-family: "DM Mono", "Fira Mono", "Consolas", monospace;
+}
+
+.btn-delete {
+    -fx-background-color: transparent;
+    -fx-text-fill: -fx-stone-300;
+    -fx-font-weight: 600;
+    -fx-font-size: 13px;
+    -fx-background-radius: 6;
+    -fx-pref-width: 30;
+    -fx-pref-height: 30;
+    -fx-cursor: hand;
+}
+
+.btn-delete:hover {
+    -fx-background-color: -fx-red-100;
+    -fx-text-fill: -fx-red-500;
+}
+
+/* ── Botones de venta ── */
+.btn-success {
+    -fx-background-color: -fx-sage-500;
+    -fx-text-fill: white;
+    -fx-font-weight: 700;
+    -fx-background-radius: 8;
+    -fx-font-size: 14px;
+    -fx-padding: 11 18;
+    -fx-cursor: hand;
+}
+
+.btn-success:hover {
+    -fx-background-color: -fx-sage-600;
+}
+
+.btn-success:disabled {
+    -fx-background-color: -fx-stone-200;
+    -fx-text-fill: -fx-stone-400;
+}
+
+.btn-danger {
+    -fx-background-color: transparent;
+    -fx-text-fill: -fx-stone-500;
+    -fx-font-weight: 600;
+    -fx-background-radius: 8;
+    -fx-border-color: -fx-stone-200;
+    -fx-border-radius: 8;
+    -fx-border-width: 1;
+    -fx-font-size: 13px;
+    -fx-padding: 10 18;
+    -fx-cursor: hand;
+}
+
+.btn-danger:hover {
+    -fx-background-color: -fx-red-100;
+    -fx-text-fill: -fx-red-500;
+    -fx-border-color: -fx-red-100;
+}
+
+.btn-cart {
+    -fx-background-color: -fx-stone-900;
+    -fx-text-fill: white;
+    -fx-font-weight: 700;
+    -fx-background-radius: 8;
+    -fx-font-size: 13px;
+    -fx-padding: 10 18;
+    -fx-cursor: hand;
+}
+
+.btn-cart:hover {
+    -fx-background-color: -fx-stone-700;
+}
+
+/* ── Seleccion de roles ── */
+.role-selection-container {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 16;
+    -fx-border-color: -fx-stone-200;
+    -fx-border-width: 1;
+    -fx-border-radius: 16;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.08), 24, 0, 0, 6);
+}
+
+.role-title {
+    -fx-font-size: 30px;
+    -fx-font-weight: 700;
+    -fx-text-fill: -fx-stone-900;
+    -fx-letter-spacing: -1;
+}
+
+.role-subtitle {
+    -fx-font-size: 14px;
+    -fx-text-fill: -fx-stone-400;
+}
+
+.role-btn {
+    -fx-background-color: -fx-stone-900;
+    -fx-text-fill: white;
+    -fx-font-size: 15px;
+    -fx-font-weight: 600;
+    -fx-background-radius: 10;
+    -fx-padding: 14 28;
+    -fx-cursor: hand;
+}
+
+.role-btn:hover {
+    -fx-background-color: -fx-stone-700;
+}
+
+/* ── Paginacion ── */
+.pagination-bar {
+    -fx-background-color: #ffffff;
+    -fx-border-color: -fx-stone-200;
+    -fx-border-width: 1 0 0 0;
+    -fx-padding: 12 24;
+}
+
+.pagination-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: -fx-stone-600;
+    -fx-font-weight: 600;
+    -fx-background-radius: 6;
+    -fx-border-color: -fx-stone-200;
+    -fx-border-radius: 6;
+    -fx-border-width: 1;
+    -fx-font-size: 12px;
+    -fx-padding: 6 14;
+    -fx-cursor: hand;
+}
+
+.pagination-btn:hover {
+    -fx-background-color: -fx-stone-900;
+    -fx-text-fill: white;
+    -fx-border-color: -fx-stone-900;
+}
+
+.pagination-btn:disabled {
+    -fx-background-color: transparent;
+    -fx-text-fill: -fx-stone-300;
+    -fx-border-color: -fx-stone-100;
+    -fx-cursor: default;
+}
+
+.pagination-info {
+    -fx-font-size: 12px;
+    -fx-text-fill: -fx-stone-400;
+    -fx-font-weight: 600;
+}
+
+.placeholder-label {
+    -fx-font-size: 14px;
+    -fx-text-fill: -fx-stone-300;
+}
+
+/* ── Split pane ── */
+.split-pane {
+    -fx-background-color: -fx-stone-50;
+    -fx-padding: 20;
+}
+
+.split-pane .split-pane-divider {
+    -fx-background-color: -fx-stone-200;
+    -fx-pref-width: 1;
+}
+
+
+/* ── Sidebar del admin ── */
+.sidebar {
+    -fx-background-color: -fx-stone-900;
+}
+
+.sidebar-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: 700;
+    -fx-text-fill: #ffffff;
+    -fx-padding: 0 0 16 0;
+    -fx-letter-spacing: -0.3;
+}
+
+.sidebar-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: -fx-stone-500;
+    -fx-font-weight: 600;
+    -fx-font-size: 13px;
+    -fx-background-radius: 7;
+    -fx-padding: 10 14;
+    -fx-alignment: CENTER_LEFT;
+    -fx-cursor: hand;
+    -fx-min-width: 188;
+}
+
+.sidebar-btn:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.06);
+    -fx-text-fill: -fx-stone-200;
+}
+
+.sidebar-btn-active {
+    -fx-background-color: rgba(255, 255, 255, 0.10);
+    -fx-text-fill: #ffffff;
+}
+
+.sidebar-btn-active:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.13);
+    -fx-text-fill: #ffffff;
+}
+
+.sidebar-footer {
+    -fx-font-size: 10px;
+    -fx-text-fill: -fx-stone-700;
+    -fx-padding: 8 0 0 0;
+}
+
+/* Botones del admin (edit, form) */
+.btn-edit {
+    -fx-background-color: transparent;
+    -fx-text-fill: -fx-stone-600;
+    -fx-font-weight: 600;
+    -fx-background-radius: 6;
+    -fx-border-color: -fx-stone-200;
+    -fx-border-radius: 6;
+    -fx-border-width: 1;
+    -fx-font-size: 13px;
+    -fx-padding: 7 14;
+    -fx-cursor: hand;
+}
+
+.btn-edit:hover {
+    -fx-background-color: -fx-stone-800;
+    -fx-text-fill: white;
+    -fx-border-color: -fx-stone-800;
+}
+
+.btn-edit:disabled {
+    -fx-background-color: transparent;
+    -fx-text-fill: -fx-stone-300;
+    -fx-border-color: -fx-stone-100;
+    -fx-cursor: default;
+}
+
+/* Formulario del CRUD */
+.crud-form {
+    -fx-background-color: #ffffff;
+    -fx-border-color: -fx-stone-200;
+    -fx-border-width: 0 0 0 1;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.08), 24, 0, -4, 0);
+}
+
+.crud-form-header {
+    -fx-background-color: -fx-stone-800;
+    -fx-padding: 20 24;
+}
+
+.btn-close-form {
+    -fx-background-color: rgba(255, 255, 255, 0.10);
+    -fx-text-fill: -fx-stone-300;
+    -fx-background-radius: 6;
+    -fx-font-weight: 600;
+    -fx-font-size: 13px;
+    -fx-pref-width: 30;
+    -fx-pref-height: 30;
+    -fx-cursor: hand;
+}
+
+.btn-close-form:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.18);
+    -fx-text-fill: white;
+}
+
+/* Tabla admin*/
+.table-view {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 10;
+    -fx-border-color: -fx-stone-200;
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-padding: 0;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.04), 8, 0, 0, 2);
+}
+
+.table-view .column-header-background {
+    -fx-background-color: -fx-stone-50;
+    -fx-background-radius: 10 10 0 0;
+}
+
+.table-view .column-header-background .filler {
+    -fx-background-color: transparent;
+}
+
+.table-view .column-header {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-border-width: 0 1 0 0;
+    -fx-border-insets: 10 0 10 0;
+    -fx-border-color: -fx-stone-200;
+}
+
+.table-view .column-header .label {
+    -fx-font-weight: 700;
+    -fx-text-fill: -fx-stone-500;
+    -fx-font-size: 11px;
+    -fx-padding: 12 16;
+    -fx-alignment: center-left;
+}
+
+.table-view .table-cell {
+    -fx-text-fill: -fx-stone-700;
+    -fx-font-size: 13px;
+    -fx-padding: 12 16;
+    -fx-border-color: transparent transparent -fx-stone-100 transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.table-view .table-row-cell {
+    -fx-background-color: #ffffff;
+    -fx-border-color: transparent;
+}
+
+.table-view .table-row-cell:odd {
+    -fx-background-color: -fx-stone-50;
+}
+
+.table-view .table-row-cell:hover {
+    -fx-background-color: -fx-stone-200;
+}
+
+.table-view .table-row-cell:selected {
+    -fx-background-color: -fx-stone-200;
+}
+
+.table-view .table-row-cell:selected .table-cell {
+    -fx-text-fill: -fx-stone-700;
+    -fx-font-weight: 600;
+}
+
+.table-view .table-row-cell:hover .table-cell {
+    -fx-text-fill: -fx-stone-700;
+}
+
+.table-view .table-row-cell:focused {
+    -fx-background-color: -fx-stone-100;
+    -fx-background-insets: 2 4;
+    -fx-background-radius: 6;
+}
+
+/* Scrollbar tabla */
+.table-view .virtual-flow .scroll-bar:vertical {
+    -fx-background-color: transparent;
+    -fx-pref-width: 10;
+}
+
+.table-view .virtual-flow .scroll-bar:vertical .track {
+    -fx-background-color: transparent;
+}
+
+.table-view .virtual-flow .scroll-bar:vertical .thumb {
+    -fx-background-color: -fx-stone-200;
+    -fx-background-radius: 8;
+}
+
+.table-view .virtual-flow .scroll-bar:vertical .thumb:hover {
+    -fx-background-color: -fx-stone-400;
+}
+
+.table-badge {
+    -fx-font-size: 11px;
+    -fx-font-weight: 700;
+    -fx-padding: 3 10;
+    -fx-background-radius: 4;
+    -fx-alignment: center;
+}
+
+.table-badge-completed {
+    -fx-text-fill: -fx-sage-600;
+    -fx-background-color: -fx-sage-100;
+}
+
+.table-badge-cancelled {
+    -fx-text-fill: -fx-red-500;
+    -fx-background-color: -fx-red-100;
+}
+
+.table-badge-pending {
+    -fx-text-fill: -fx-amber-500;
+    -fx-background-color: -fx-amber-100;
+}
+
+.table-placeholder {
+    -fx-text-fill: -fx-stone-300;
+    -fx-font-size: 13px;
+}
+
+.table-view .numeric-cell {
+    -fx-alignment: center-right;
+    -fx-text-fill: -fx-stone-800;
+    -fx-font-family: "DM Mono", "Fira Mono", "Consolas", monospace;
+}
+
+.table-view.modern-table .column-header .label {
+    -fx-font-size: 10px;
+    -fx-text-fill: -fx-stone-400;
+}
+
+/* Modales */
+.dialog-pane {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-border-color: -fx-stone-200;
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.12), 24, 0, 0, 6);
+    -fx-padding: 20 24 16 24;
+}
+
+.dialog-pane .header-panel {
+    -fx-background-color: transparent;
+    -fx-padding: 0 0 12 0;
+}
+
+.dialog-pane .header-panel .label {
+    -fx-font-size: 15px;
+    -fx-font-weight: 700;
+    -fx-text-fill: -fx-stone-800;
+}
+
+.dialog-pane .content.label {
+    -fx-font-size: 13px;
+    -fx-text-fill: -fx-stone-500;
+    -fx-line-spacing: 3;
+}
+
+.dialog-pane .button-bar {
+    -fx-padding: 16 0 0 0;
+    -fx-background-color: transparent;
+}
+
+.dialog-pane .button-bar .button {
+    -fx-background-radius: 7;
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-padding: 9 20;
+    -fx-cursor: hand;
+    -fx-background-color: -fx-stone-100;
+    -fx-text-fill: -fx-stone-600;
+    -fx-border-color: transparent;
+}
+
+.dialog-pane .button-bar .button:hover {
+    -fx-background-color: -fx-stone-200;
+}
+
+.dialog-button-primary {
+    -fx-background-color: -fx-stone-900;
+    -fx-text-fill: white;
+}
+
+.dialog-button-primary:hover {
+    -fx-background-color: -fx-stone-700;
+}
+
+.dialog-button-danger {
+    -fx-background-color: -fx-red-500;
+    -fx-text-fill: white;
+}
+
+.dialog-button-danger:hover {
+    -fx-background-color: #b91c1c;
+}

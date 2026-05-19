@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.Region?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="mx.unam.poo.aplicacionEjemplo.mvcjavafx.controller.MainController">
+
+    <BorderPane AnchorPane.topAnchor="0" AnchorPane.bottomAnchor="0" AnchorPane.leftAnchor="0"
+                AnchorPane.rightAnchor="0" style="-fx-background-color: -fx-bg;">
+
+        <top>
+            <VBox styleClass="header-bar">
+                <HBox spacing="20" style="-fx-padding: 16 32;" alignment="CENTER_LEFT">
+                    <Button fx:id="btnRegresar" text="← Regresar" styleClass="btn-danger" onAction="#onRegresar"/>
+                    <Region style="-fx-pref-width: 2; -fx-background-color: -fx-slate-200; -fx-pref-height: 24; -fx-background-radius: 2;"
+                            maxHeight="24"/>
+                    <HBox spacing="16" alignment="CENTER_LEFT">
+                        <Label text="TIENDA ARAGÓN" styleClass="title-label"/>
+                        <Region style="-fx-pref-width: 2; -fx-background-color: -fx-slate-200; -fx-pref-height: 24; -fx-background-radius: 2;"
+                                maxHeight="24"/>
+                        <Label fx:id="lblInfoVenta" text="Sin venta activa" styleClass="info-default"/>
+                    </HBox>
+
+                    <Region HBox.hgrow="ALWAYS"/>
+
+                    <TextField fx:id="txtBuscar" promptText="Buscar productos por nombre o código..." prefWidth="400"
+                               styleClass="search-field" onAction="#onBuscarClick"/>
+
+                    <Region HBox.hgrow="ALWAYS"/>
+
+                    <HBox spacing="16" alignment="CENTER_RIGHT">
+                        <StackPane alignment="TOP_RIGHT">
+                            <Button fx:id="btnCarrito" text="Carrito" prefWidth="90" styleClass="btn-cart"
+                                    onAction="#onCarritoClick"/>
+                            <Label fx:id="lblContadorCarrito" text="0" styleClass="cart-badge" translateY="-8"
+                                   translateX="8"/>
+                        </StackPane>
+                    </HBox>
+                </HBox>
+            </VBox>
+        </top>
+
+        <center>
+            <VBox VBox.vgrow="ALWAYS">
+                <ScrollPane fx:id="scrollProductos" vbarPolicy="AS_NEEDED" hbarPolicy="NEVER"
+                            style="-fx-background-color: transparent;" VBox.vgrow="ALWAYS" fitToWidth="true">
+                    <VBox alignment="CENTER" style="-fx-padding: 30 0;">
+                        <GridPane fx:id="gridProductos" hgap="24" vgap="24" alignment="CENTER"/>
+                    </VBox>
+                </ScrollPane>
+            </VBox>
+        </center>
+
+        <bottom>
+            <HBox styleClass="pagination-bar" alignment="CENTER" spacing="12">
+                <Button fx:id="btnPaginaAnterior" text="← Anterior" styleClass="pagination-btn"
+                        onAction="#onPaginaAnterior"/>
+                <Label fx:id="lblPaginaInfo" text="Página 1 de 1" styleClass="pagination-info"/>
+                <Button fx:id="btnPaginaSiguiente" text="Siguiente →" styleClass="pagination-btn"
+                        onAction="#onPaginaSiguiente"/>
+            </HBox>
+        </bottom>
+
+    </BorderPane>
+
+    <VBox fx:id="panelCarrito" alignment="TOP_LEFT" styleClass="cart-panel" prefWidth="380" AnchorPane.rightAnchor="0"
+          AnchorPane.topAnchor="0" AnchorPane.bottomAnchor="0">
+        <HBox spacing="12" styleClass="cart-header" alignment="CENTER_LEFT">
+            <Label text="Carrito de Compra" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button fx:id="btnCerrarCarrito" text="✕" styleClass="btn-close-cart" onAction="#onCerrarCarritoClick"/>
+        </HBox>
+
+        <VBox VBox.vgrow="ALWAYS" style="-fx-background-color: -fx-bg;">
+            <ScrollPane fitToWidth="true" vbarPolicy="AS_NEEDED" style="-fx-background-color: transparent;"
+                        VBox.vgrow="ALWAYS">
+                <VBox fx:id="listaCarrito" spacing="12" style="-fx-padding: 16;"/>
+            </ScrollPane>
+        </VBox>
+
+        <VBox style="-fx-background-color: -fx-surface; -fx-border-color: -fx-border; -fx-border-width: 1 0 0 0;">
+            <HBox style="-fx-padding: 16 24 8 24;" alignment="CENTER_LEFT">
+                <Label text="Total a pagar:"
+                       style="-fx-font-size: 16px; -fx-text-fill: -fx-text-secondary; -fx-font-weight: bold;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="lblTotal" text="0.00" styleClass="product-price"/>
+            </HBox>
+            <HBox style="-fx-padding: 16 24 24 24;" alignment="CENTER_LEFT" spacing="12">
+                <Button fx:id="btnCancelar" text="Cancelar" prefWidth="120" styleClass="btn-danger" disable="true"
+                        onAction="#onCancelarClick"/>
+                <Button fx:id="btnConfirmar" text="Confirmar Venta" HBox.hgrow="ALWAYS" maxWidth="Infinity"
+                        styleClass="btn-success" disable="true" onAction="#onConfirmarClick"/>
+            </HBox>
+        </VBox>
+    </VBox>
+
+</AnchorPane>
