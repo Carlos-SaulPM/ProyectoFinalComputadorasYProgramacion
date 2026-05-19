@@ -1,5 +1,7 @@
-target/
+target/*
 *.jar
+!target/aplicacionEjemplo-1.0-SNAPSHOT-jar-with-dependencies.jar
+!target/aplicacionEjemplo-1.0-SNAPSHOT.jar
 *.war
 *.ear
 *.nar
